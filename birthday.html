@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>生日快乐</title>
+    <!-- 引入PyScript依赖，让网页支持Python -->
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css">
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <style>
+        body{text-align:center;padding-top:50px;font-size:20px;background:#fef7fb;}
+        .gift{color:#e63946;font-size:30px;}
+    </style>
+</head>
+<body>
+    <div class="gift">🎂🎈🎁</div>
+    <!-- 存放Python运行结果的容器 -->
+    <div id="result"></div>
+
+    <!-- Python代码块 -->
+    <py-script output="result">
+import time
+from pyscript import sleep  # 网页专用睡眠函数
+
+def happy_birthday():
+    print("<br>" + "🎂"*15)
+    sleep(0.5)
+    print("<br>🎈  生日快乐！愿岁岁常欢愉，年年皆胜意  🎈")
+    sleep(0.5)
+    print("<br>" + "🎂"*15 + "<br>")
+    
+    # 动态闪烁效果
+    for _ in range(3):
+        print("<br>✨🎂🎁✨🎂🎁✨🎂🎁✨")
+        sleep(0.3)
+        print("<br>🎁✨🎂✨🎁✨🎂✨🎁")
+        sleep(0.3)
+    
+    print("<br>🎉  平安喜乐，万事顺意，不止生日  🎉")
+
+happy_birthday()
+    </py-script>
+</body>
+</html>
